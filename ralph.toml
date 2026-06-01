@@ -1,0 +1,14 @@
+max-iterations = 25
+prompt-file = ""
+specs-dir = "specs"
+specs-index-file = "README.md"
+no-specs-index = false
+implementation-plan-name = "IMPLEMENTATION_PLAN.md"
+log-file = "./ralph.log"
+no-log = true
+log-truncate = false
+custom-prompt = ""
+prompts-dir = ".ralph/prompts"
+agent = "opencode"
+model = ""
+agent-mode = ""

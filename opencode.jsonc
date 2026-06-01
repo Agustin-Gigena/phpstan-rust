@@ -1,0 +1,51 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"compaction": {
+		"auto": false,
+		"prune": true,
+		"reserved": 0
+	},
+	"permission": {
+		"bash": {
+			"git commit*-n*": "deny",
+			"git commit*--no-verify*": "deny"
+		},
+		"edit": {
+			"opencode.jsonc": "ask",
+			"logs/*": "deny",
+			"/tmp/*": "allow"
+		}
+	},
+	"agent": {
+		"ralph": {
+			"description": "Hands-off agent for usage with Ralph Loops",
+			"mode": "primary",
+			"reasoningEffort": "xhigh",
+			"tools": {
+				"web-search_*": false
+			},
+			"permission": {
+				"edit": {
+					"opencode.jsonc": "deny",
+					"logs/*": "deny"
+				}
+			}
+		}
+	},
+	"mcp": {
+		"tech-docs": {
+			"type": "remote",
+			"url": "https://mcp.context7.com/mcp",
+			"enabled": true
+		},
+		"web-search": {
+			"type": "local",
+			"command": [ "npx", "-y", "open-websearch@latest" ],
+			"environment": {
+				"MODE": "stdio",
+				"DEFAULT_SEARCH_ENGINE": "duckduckgo"
+			},
+			"enabled": true
+		}
+	}
+}
